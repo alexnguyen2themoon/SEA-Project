@@ -1,31 +1,45 @@
 <!doctype html>
 <html>
   <head>
-    <title>LA TV Shows | Home</title>
+    <title>Long Beach Coffee Shops</title>
     <meta name="description" content="A Catalog of Shows Set in Los Angeles" />
     <link rel="stylesheet" href="style.css" />
-    <script type="text/javascript" src="scripts.js"></script>
   </head>
 
   <body>
     <header class="main-header">
-      <h1 class="title">LA TV Shows</h1>
+      <h1 class="title">Long Beach<br>Coffee Shops</h1>
+      <img id="header-coffee" src="CoffeeAssets/Images/icelatte.png">
     </header>
-    <div id="card-container"></div>
-    <div class="card" style="display: none">
-      <div class="card-content">
-        <h2>TV Show Title</h2>
-        <img src="" alt="TV Show Poster" />
-        <ul>
-          <li>Bullet Point 1</li>
-          <li>Bullet Point 2</li>
-          <li>Bullet Point 3</li>
-        </ul>
+    <div id="search-sort-wrapper">
+      <input type="text" id="search-input" placeholder="search by shop name">
+      <div id="sort-wrapper">
+        <label for="rating-filter">Sort by |</label>
+        <select id="sort-dropdown">
+          <option value="default"></option>
+          <option value="a-z">a-z</option>
+          <option value="rating-high">rating: high to low</option>
+          <option value="rating-low">rating: low to high</option>
+        </select>
       </div>
     </div>
-    <div class="footer">
-      <button onclick="quoteAlert()">Get A Quote!</button>
-      <button onclick="removeLastCard()">Remove A Card!</button>
+  <div id="card-wrapper">
+    <div id="card-container">
+      <div class="card" style="display: none">
+        <div class="card-content">
+          <h2>Coffee Shop Name</h2>
+          <img src="" alt="TV Show Poster" />
+          <ul>
+            <li class="rating">Bullet Point 1</li>
+            <li class="address">Bullet Point 2</li>
+          </ul>
+        </div>
+      </div>
     </div>
+  </div>
+  <script type="text/javascript" src="scripts.js"></script>
+  <footer class="footer">
+    <h3>© 2026 Melissa Lazenby</h3>
+  </footer>
   </body>
 </html>

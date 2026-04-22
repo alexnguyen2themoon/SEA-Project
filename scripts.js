@@ -23,75 +23,286 @@
  *
  */
 
-const FRESH_PRINCE_URL =
-  "https://upload.wikimedia.org/wikipedia/en/3/33/Fresh_Prince_S1_DVD.jpg";
-const CURB_POSTER_URL =
-  "https://m.media-amazon.com/images/M/MV5BZDY1ZGM4OGItMWMyNS00MDAyLWE2Y2MtZTFhMTU0MGI5ZDFlXkEyXkFqcGdeQXVyMDc5ODIzMw@@._V1_FMjpg_UX1000_.jpg";
-const EAST_LOS_HIGH_POSTER_URL =
-  "https://static.wikia.nocookie.net/hulu/images/6/64/East_Los_High.jpg";
-
-// This is an array of strings (TV show titles)
-let titles = [
-  "Fresh Prince of Bel Air",
-  "Curb Your Enthusiasm",
-  "East Los High",
+const coffeeShops = [
+  {
+    name: "Steelhead Coffee",
+    rating: 4.5,
+    address: "1208 E Wardlow Rd",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/VSL_CzxWUs7lT0hWHdZ9KQ/o.jpg",
+  },
+  {
+    name: "Cyclops Coffee",
+    rating: 4.5,
+    address: "1732 Clark Ave",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/GoxI8YLFxqukjnrOncaixw/o.jpg"
+  },
+  {
+    name: "Memento Coffee Works",
+    rating: 4.4,
+    address: "3010 Woodruff Ave",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/fQxrYh9zJ_yVLUD-Dr6eLA/o.jpg"
+  },
+  {
+    name: "Coffee Parlor",
+    rating: 4.2,
+    address: "2944 Clark Ave",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/J5BXfc4g1P7WdIbqgYb9Ag/o.jpg",
+  },
+  {
+    name: "Black Dog Coffee Roasters",
+    rating: 4.6,
+    address: "1101 East 3rd St",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/cKLqVg3EaOtx9xoE19EKTA/o.jpg",
+  },
+  {
+    name: "The Merchant",
+    rating: 4.6,
+    address: "4121 Long Beach Blvd",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/Dv1t5YpvpvurWWg2W3WxYw/o.jpg",
+  },
+  {
+    name: "Reinne’s Place",
+    rating: 4.7,
+    address: "1738 E 7th St",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/OkD-PFDfx8Itcf9trbYogA/o.jpg",
+  },
+  {
+    name: "CoffeeDrunk",
+    rating: 4.4,
+    address: "2701 E 4th St",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/KN6zD-P9u-eyB-pKx2s9hA/o.jpg",
+  },
+  {
+    name: "The Library",
+    rating: 3.9,
+    address: "3418 E Broadway",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/fykhlwWU084j-F9gmV9DPg/o.jpg",
+  },
+  {
+    name: "Stereoscope Coffee",
+    rating: 4.5,
+    address: "4925 E 2nd St",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/qrub4SWRAxwqWz-BNcKEkg/o.jpg",
+  },
+    {
+    name: "Rad Coffee",
+    rating: 4.3,
+    address: "3502 Atlantic Ave",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/DHzvrWEy-IxLfRdC5SDfpg/o.jpg",
+  },
+    {
+    name: "Onda Coffee",
+    rating: 4.9,
+    address: "222 E 10th St UNIT T",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/MnWn13nuRTcFSg7y3ACepw/o.jpg",
+  },
+    {
+    name: "Recreational Coffee",
+    rating: 4.3,
+    address: "237 Long Beach Blvd Ste A",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/9NkNl9dp2zF0bZlHtUOxYg/o.jpg",
+  },
+    {
+    name: "Wood Coffee Co.",
+    rating: 4.6,
+    address: "2728 E 10th St",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/0fQsduBltsRgHCMlDiAl4A/o.jpg",
+  },
+    {
+    name: "Wrigley Coffee",
+    rating: 4.6,
+    address: "437 W Willow St",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/IKHG03FvarzZmZBXAq0-nA/o.jpg",
+  },
+    {
+    name: "Rise Juice & Coffee",
+    rating: 4.8,
+    address: "246 East 3rd St",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/Kp5ySd-ko4IK3dBQt-ltGg/o.jpg",
+  },
+    {
+    name: "Tierra Mia Coffee",
+    rating: 3.9,
+    address: "425 E Pacific Coast Hwy",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/JKKuRKXdF7krrmyFCdc1HQ/o.jpg",
+  },
+    {
+    name: "Rose Park Coffee Roasters",
+    rating: 4.3,
+    address: "3044 E 4th St",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/nUdQYpK1S6s9c27u6EBJSw/o.jpg",
+  },
+    {
+    name: "Confidential Coffee",
+    rating: 4.7,
+    address: "137 W 6th St Ste 101",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/DLNyYqcX9XdO9ba16QjTQA/o.jpg",
+  },
+    {
+    name: "Caffe Luxxe",
+    rating: 4.0,
+    address: "6420 E Pacific Coast Hwy Ste 145",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/tb1ICMyWa_O1gFBvuOD1bA/o.jpg",
+  },
+    {
+    name: "Da Vien Coffee",
+    rating: 4.4,
+    address: "715 E Anaheim St",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/y67BQLP4ufVzxc4CjlqP2A/o.jpg",
+  },
+    {
+    name: "Chapter II Coffee",
+    rating: 4.5,
+    address: "5277 E 2nd St",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/EUx-um8mcRDdHDxqqE8qxQ/o.jpg",
+  },
+    {
+    name: "Jug Band Coffee and Tea",
+    rating: 4.6,
+    address: "2771 E Broadway",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/UlHt7G_jkXEqwO3X1c4WUg/o.jpg",
+  },
+    {
+    name: "Colossus",
+    rating: 4.3,
+    address: "4716 2nd St",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/4Mx_D64PnIXuh_BuS2QUUQ/o.jpg",
+  },
+    {
+    name: "Dedo Coffee",
+    rating: 4.4,
+    address: "2156 Pacific Ave",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/T3uOp4cYKJDHdWtRB13OsA/o.jpg",
+  },
+    {
+    name: "Qargo Coffee",
+    rating: 3.5,
+    address: "707 E Ocean Blvd Unit B-106",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/na7y7VUqTPuqa86Ldq2jfQ/o.jpg",
+  },
+    {
+    name: "Ground Hideout Coffee",
+    rating: 4.0,
+    address: "356 E 4th St",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/GjlrvQq_IniG4yAz-cHykQ/o.jpg",
+  },
+    {
+    name: "Local Grind Coffee + Cafe",
+    rating: 3.9,
+    address: "5933 E Spring St",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/r-VdI7kfzMZOeyzMwQaoGg/o.jpg",
+  },
+    {
+    name: "Philz Coffee",
+    rating: 3.9,
+    address: "2156 Pacific Ave",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/GlJWV0KqyuIjx_C1Vk4i7A/o.jpg",
+  },
+    {
+    name: "Blk Dot Coffee",
+    rating: 3.7,
+    address: "6473 E Pacific Coast Hwy Unit E",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/QL5zSz2RFnTG-_kBeQiL_Q/o.jpg",
+  },
+    {
+    name: "Good Time",
+    rating: 4.4,
+    address: "1322 Coronado Ave",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/VVb9ss5U7qZArkdrksbd8w/o.jpg",
+  },
+    {
+    name: "Hot Java",
+    rating: 3.9,
+    address: "2101 E Broadway",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/38FzNSText6XspB6LCpkjA/o.jpg",
+  },
+    {
+    name: "Trung Nguyen E-Coffee",
+    rating: 4.3,
+    address: "5710 E 7th St",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/K0szXtooQT3FJbX6GUpLQA/o.jpg",
+  },
+    {
+    name: "Coffee Station",
+    rating: 4.3,
+    address: "440 Pine Ave",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/wHL27XvtGsgb6TREREsuGA/o.jpg",
+  },
+    {
+    name: "Cafe The Scoop",
+    rating: 4.7,
+    address: "3960 N Studebaker Rd Ste 111",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/5ovT32en6XqeNg-oYBBCuw/o.jpg",
+  },
+    {
+    name: "Wolf's Brew Coffee",
+    rating: 4.5,
+    address: "4145 Norse Way",
+    imageURL: "https://s3-media0.fl.yelpcdn.com/bphoto/-uaWtSbw0y7ybEILn6iH-w/o.jpg",
+  }
 ];
-// Your final submission should have much more data than this, and
-// you should use more than just an array of strings to store it all.
 
-// This function adds cards the page to display the data in the array
-function showCards() {
+const searchInput = document.getElementById("search-input");
+
+function showCards(arrayToDisplay) {
   const cardContainer = document.getElementById("card-container");
-  cardContainer.innerHTML = "";
   const templateCard = document.querySelector(".card");
+  cardContainer.innerHTML = "";
 
-  for (let i = 0; i < titles.length; i++) {
-    let title = titles[i];
+  for (let i = 0; i < arrayToDisplay.length; i++) {
+    let shop = arrayToDisplay[i];
 
-    // This part of the code doesn't scale very well! After you add your
-    // own data, you'll need to do something totally different here.
-    let imageURL = "";
-    if (i == 0) {
-      imageURL = FRESH_PRINCE_URL;
-    } else if (i == 1) {
-      imageURL = CURB_POSTER_URL;
-    } else if (i == 2) {
-      imageURL = EAST_LOS_HIGH_POSTER_URL;
-    }
-
-    const nextCard = templateCard.cloneNode(true); // Copy the template card
-    editCardContent(nextCard, title, imageURL); // Edit title and image
-    cardContainer.appendChild(nextCard); // Add new card to the container
+    const nextCard = templateCard.cloneNode(true);
+    editCardContent(nextCard, shop); 
+    cardContainer.appendChild(nextCard);
   }
 }
 
-function editCardContent(card, newTitle, newImageURL) {
+document.addEventListener("DOMContentLoaded", () => {
+  showCards(coffeeShops);
+});
+
+function editCardContent(card, shop) {
   card.style.display = "block";
 
   const cardHeader = card.querySelector("h2");
-  cardHeader.textContent = newTitle;
+  cardHeader.textContent = shop.name;
 
   const cardImage = card.querySelector("img");
-  cardImage.src = newImageURL;
-  cardImage.alt = newTitle + " Poster";
+  cardImage.src = shop.imageURL;
+  cardImage.alt = shop.name;
 
-  // You can use console.log to help you debug!
-  // View the output by right clicking on your website,
-  // select "Inspect", then click on the "Console" tab
-  console.log("new card:", newTitle, "- html: ", card);
+
+  const cardRating = card.querySelector(".rating");
+  cardRating.textContent = `Rating: ${shop.rating.toFixed(1)}`;
+
+  const cardAddress = card.querySelector(".address");
+  cardAddress.textContent = `Address: ${shop.address}`;
 }
 
-// This calls the addCards() function when the page is first loaded
-document.addEventListener("DOMContentLoaded", showCards);
+searchInput.addEventListener("input", (event) => {
+  const searchTerm = event.target.value.toLowerCase();
+  const filteredShops = coffeeShops.filter(shop => {
+    return shop.name.toLowerCase().includes(searchTerm);
+    });
+  
+  showCards(filteredShops);
+});
 
-function quoteAlert() {
-  console.log("Button Clicked!");
-  alert(
-    "I guess I can kiss heaven goodbye, because it got to be a sin to look this good!",
-  );
-}
+const sortDropdown = document.getElementById("sort-dropdown");
 
-function removeLastCard() {
-  titles.pop(); // Remove last item in titles array
-  showCards(); // Call showCards again to refresh
-}
+sortDropdown.addEventListener("change", (event) => {
+  const sortType = event.target.value;
+  
+  if (sortType === "a-z") {
+    coffeeShops.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (sortType === "rating-high") {
+    coffeeShops.sort((a, b) => b.rating - a.rating);
+  } else if (sortType === "rating-low") {
+    coffeeShops.sort((a, b) => a.rating - b.rating);
+  }
+  
+  showCards(coffeeShops);
+});
+
+
