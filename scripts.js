@@ -23,7 +23,7 @@
  *
  */
 
-const coffeeShops = [
+let coffeeShops = [
   {
     name: "Steelhead Coffee",
     rating: 4.5,
@@ -245,12 +245,13 @@ const coffeeShops = [
 const searchInput = document.getElementById("search-input");
 const sortDropdown = document.getElementById("sort-dropdown");
 
-// initializing filteredShops so it's usable in sorting function
-let filteredShops;
+// creating a copy of coffeeShops to avoid mutating the original array during sorting
+let filteredShops = [...coffeeShops];
 
 // needed to move these out of the showCard function so the template is not wiped when search is empty
 const cardContainer = document.getElementById("card-container");
 const templateCard = document.querySelector(".card");
+
 
 function showCards(arrayToDisplay) {
   cardContainer.innerHTML = "";
@@ -264,9 +265,7 @@ function showCards(arrayToDisplay) {
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  showCards(coffeeShops);
-});
+document.addEventListener("DOMContentLoaded", () => showCards(coffeeShops));
 
 function editCardContent(card, shop) {
   card.style.display = "block";
@@ -277,7 +276,6 @@ function editCardContent(card, shop) {
   const cardImage = card.querySelector("img");
   cardImage.src = shop.imageURL;
   cardImage.alt = shop.name;
-
 
   const cardRating = card.querySelector(".rating");
   cardRating.textContent = `Rating: ${shop.rating.toFixed(1)}`;
@@ -311,5 +309,3 @@ sortDropdown.addEventListener("change", (event) => {
   
   showCards(filteredShops);
 });
-
-
