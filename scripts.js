@@ -243,10 +243,16 @@ const coffeeShops = [
 ];
 
 const searchInput = document.getElementById("search-input");
+const sortDropdown = document.getElementById("sort-dropdown");
+
+// initializing filteredShops so it's usable in sorting function
+let filteredShops;
+
+// needed to move these out of the showCard function so the template is not wiped when search is empty
+const cardContainer = document.getElementById("card-container");
+const templateCard = document.querySelector(".card");
 
 function showCards(arrayToDisplay) {
-  const cardContainer = document.getElementById("card-container");
-  const templateCard = document.querySelector(".card");
   cardContainer.innerHTML = "";
 
   for (let i = 0; i < arrayToDisplay.length; i++) {
@@ -280,29 +286,30 @@ function editCardContent(card, shop) {
   cardAddress.textContent = `Address: ${shop.address}`;
 }
 
+// searching
 searchInput.addEventListener("input", (event) => {
   const searchTerm = event.target.value.toLowerCase();
-  const filteredShops = coffeeShops.filter(shop => {
+  filteredShops = coffeeShops.filter(shop => {
     return shop.name.toLowerCase().includes(searchTerm);
     });
   
   showCards(filteredShops);
 });
 
-const sortDropdown = document.getElementById("sort-dropdown");
 
+// sorting
 sortDropdown.addEventListener("change", (event) => {
   const sortType = event.target.value;
   
   if (sortType === "a-z") {
-    coffeeShops.sort((a, b) => a.name.localeCompare(b.name));
+    filteredShops.sort((a, b) => a.name.localeCompare(b.name));
   } else if (sortType === "rating-high") {
-    coffeeShops.sort((a, b) => b.rating - a.rating);
+    filteredShops.sort((a, b) => b.rating - a.rating);
   } else if (sortType === "rating-low") {
-    coffeeShops.sort((a, b) => a.rating - b.rating);
+    filteredShops.sort((a, b) => a.rating - b.rating);
   }
   
-  showCards(coffeeShops);
+  showCards(filteredShops);
 });
 
 
